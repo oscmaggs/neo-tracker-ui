@@ -1,6 +1,6 @@
 import { Approach } from "./types";
 
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const BASE = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
 
 export async function fetchApproaches(hazardous?: boolean): Promise<Approach[]> {
   const params = new URLSearchParams({ upcoming: "true", limit: "100" });
